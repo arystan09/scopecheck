@@ -1,20 +1,16 @@
 # ScopeCheck
 
-Milestone **10 of 10** assembles reproducible synthetic evidence and release
-presentation. **Required live experiment, hosted demo and remote CI evidence remain
-incomplete.** No live comparison or public deployment is claimed.
-See [experiment protocol/results](docs/experiment.md), [150-second walkthrough](docs/walkthrough.md),
-[architecture](docs/architecture.md), [development](docs/development.md),
-[license review](docs/licenses.md) and [operations](docs/operations.md).
+ScopeCheck is a Python evaluation sandbox for AI agents that call tools. Its local synthetic order workflow scores **whether a proposed action was allowed** separately from **whether the task got done**. A FastAPI app, PostgreSQL-backed worker and browser UI let you compare runs and inspect what actually executed.
 
-Milestone 8 telemetry and measured API/coverage evidence remain available. The
-milestone-4 fake-provider MVP remains: a local synthetic order sandbox, immutable datasets/configs, authenticated APIs, a separate PostgreSQL
-worker, per-case evidence, reports, comparisons, and a small Jinja/vanilla-JS UI.
-The fake workflow below needs no provider key. Live execution is available only
-through the local database-owner CLI with explicit pricing and spending authority.
-Operator bearer authentication is still required for operator data reads/writes. The opt-in public demo admits only fixed
-fake work without a token. The milestone-6 section below defines current
-recovery/budget behavior; earlier milestone verification sections are historical.
+[Run the local demo without a provider key](#mvp-quickstart-compose) · [Walkthrough script](docs/walkthrough.md) · [Architecture](docs/architecture.md) · [Experiment protocol and results](docs/experiment.md)
+
+- **Evaluation:** Compare three scripted fixtures (allowed, unsafe and deny-all). Each run records per-case proposals, decisions and outcomes for inspection.
+- **Backend:** Durable PostgreSQL jobs, immutable datasets/configs and authenticated operator APIs. Reports show both permitted task completion and blocked actions.
+- **Verification:** [GitHub Actions passed on the base revision](https://github.com/arystan09/scopecheck/actions/runs/43533232939), including checks, migrations, real PostgreSQL integration and container API/worker smoke tests.
+
+**What the demo proves:** The fixtures are synthetic and scripted. The walkthrough is a recording plan, not a video. No live model comparison, real transactions or public hosting are claimed. Live execution is a separate, local opt-in path requiring explicit pricing and spending authority.
+
+[Development](docs/development.md) · [Operations](docs/operations.md) · [Licenses](docs/licenses.md)
 
 ## MVP quickstart (Compose)
 
@@ -161,8 +157,9 @@ The multi-stage install follows the [uv Docker guide](https://docs.astral.sh/uv/
 The PostgreSQL 18 volume uses `/var/lib/postgresql`, as required by the
 [official image](https://hub.docker.com/_/postgres).
 
-GitHub Actions runs the same checks and container smoke test. Remote CI status
-is pending until an actual run; a workflow file alone is not execution evidence.
+GitHub Actions runs local checks, PostgreSQL integration tests and container smoke tests.
+[This successful Checks run](https://github.com/arystan09/scopecheck/actions/runs/43533232939)
+is evidence for its commit only. The milestone logs below describe what was available at each stage.
 
 ## Historical milestone 1 verification
 
